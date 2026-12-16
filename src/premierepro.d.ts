@@ -83,6 +83,7 @@ export declare type premierepro = {
   VideoTrack: VideoTrackStatic;
   VideoTransition: VideoTransitionStatic;
   WorkAreaUtils: WorkAreaUtilsStatic;
+  WorkspaceEvent: WorkspaceEventStatic;
   EventManager: EventManagerStatic;
   Transcript: TranscriptStatic;
   Constants: typeof Constants;
@@ -4738,6 +4739,22 @@ export declare type WorkAreaUtilsStatic = {
 
 export declare type WorkAreaUtils = {};
 
+export declare type WorkspaceEventStatic = {
+  /**
+   * Event occurs when the active workspace changes.
+   * @readonly
+   */
+  readonly EVENT_WORKSPACE_CHANGED: string;
+};
+
+export declare type WorkspaceEvent = {
+  /**
+   * The name of the workspace that became active.
+   * @readonly
+   */
+  readonly workspaceName: string;
+};
+
 export declare type EventManagerStatic = {
   /**
    * add event listener to target object
@@ -4752,6 +4769,7 @@ export declare type EventManagerStatic = {
     eventName:
       | string
       | Constants.SnapEvent
+      | Constants.WorkspaceEvent
       | Constants.ProjectEvent
       | Constants.SequenceEvent
       | Constants.OperationCompleteEvent,
@@ -4772,6 +4790,7 @@ export declare type EventManagerStatic = {
     eventName:
       | string
       | Constants.SnapEvent
+      | Constants.WorkspaceEvent
       | Constants.ProjectEvent
       | Constants.SequenceEvent
       | Constants.OperationCompleteEvent,
@@ -4790,6 +4809,7 @@ export declare type EventManagerStatic = {
     eventName:
       | string
       | Constants.SnapEvent
+      | Constants.WorkspaceEvent
       | Constants.ProjectEvent
       | Constants.SequenceEvent
       | Constants.OperationCompleteEvent,
@@ -4808,6 +4828,7 @@ export declare type EventManagerStatic = {
     eventName:
       | string
       | Constants.SnapEvent
+      | Constants.WorkspaceEvent
       | Constants.ProjectEvent
       | Constants.SequenceEvent
       | Constants.OperationCompleteEvent,
@@ -5110,6 +5131,13 @@ export namespace Constants {
      * @since 27.1
      */
     PLAYHEAD_MARKER,
+  }
+
+  /**
+   * @since 27.1
+   */
+  export enum WorkspaceEvent {
+    CHANGED,
   }
 
   export enum TrackItemType {
