@@ -633,6 +633,13 @@ export declare type AudioTrackStatic = {
 
 export declare type AudioTrack = {
   /**
+   * Returns an action that locks/unlocks the track
+   *
+   * @param locked
+   */
+  createSetLockedAction(locked: boolean): Action;
+
+  /**
    * Action to change the name of the track
    *
    * @param name
@@ -677,6 +684,12 @@ export declare type AudioTrack = {
    * @readonly
    */
   readonly id: number;
+
+  /**
+   * Get whether track is locked
+   * @readonly
+   */
+  readonly locked: boolean;
 
   /**
    * Get the name of the track
@@ -746,6 +759,13 @@ export declare type CaptionTrackStatic = {
 
 export declare type CaptionTrack = {
   /**
+   * Returns an action that locks/unlocks the track
+   *
+   * @param locked
+   */
+  createSetLockedAction(locked: boolean): Action;
+
+  /**
    * Action to change the name of the track
    *
    * @param name
@@ -787,6 +807,12 @@ export declare type CaptionTrack = {
    * @readonly
    */
   readonly id: number;
+
+  /**
+   * Get whether track is locked
+   * @readonly
+   */
+  readonly locked: boolean;
 
   /**
    * Get the name of the track
@@ -4636,6 +4662,13 @@ export declare type VideoTrackStatic = {
 
 export declare type VideoTrack = {
   /**
+   * Returns an action that locks/unlocks the track
+   *
+   * @param locked
+   */
+  createSetLockedAction(locked: boolean): Action;
+
+  /**
    * Action to change the name of the track
    *
    * @param name
@@ -4680,6 +4713,12 @@ export declare type VideoTrack = {
    * @readonly
    */
   readonly id: number;
+
+  /**
+   * Get whether track is locked
+   * @readonly
+   */
+  readonly locked: boolean;
 
   /**
    * Get the name of the track
