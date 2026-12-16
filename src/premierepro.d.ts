@@ -440,9 +440,9 @@ export declare type AudioClipTrackItem = {
   /**
    * Returns an action that renames the trackItem
    *
-   * @param inName
+   * @param name
    */
-  createSetNameAction(inName: string): Action;
+  createSetNameAction(name: string): Action;
 
   /**
    * Create SetOutPointAction for setting the track item out point relative to the start time of the project item referenced by this track item
@@ -4434,9 +4434,9 @@ export declare type VideoClipTrackItem = {
   /**
    * Returns an action that renames the trackItem
    *
-   * @param inName
+   * @param name
    */
-  createSetNameAction(inName: string): Action;
+  createSetNameAction(name: string): Action;
 
   /**
    * Create SetOutPointAction for setting the track item out point relative to the start time of the project item referenced by this track item
