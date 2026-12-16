@@ -1030,6 +1030,21 @@ export declare type ClipProjectItem = {
   ): Promise<AudioComponentChain | VideoComponentChain | null>;
 
   /**
+   * Get the frame rect of the Project item's video in pixels, or null if it has no video
+   */
+  getVideoFrameRect(): RectF | null;
+
+  /**
+   * Get the number of audio channels of the Project item, or null if it has no audio
+   */
+  getAudioChannelCount(): number | null;
+
+  /**
+   * Get the audio channel type of the Project item, or null if it has no audio
+   */
+  getAudioChannelType(): Constants.AudioChannelType | null;
+
+  /**
    * Returns an action which Sets the in point of the Project item
    *
    * @param tickTime
@@ -4985,11 +5000,22 @@ export namespace Constants {
     WAV,
   }
 
+  /**
+   * @since 25.6
+   */
   export enum AudioChannelType {
     MONO,
     STEREO,
     SURROUND_51,
     MULTI,
+    /**
+     * @since 27.1
+     */
+    FOUR_CHANNEL,
+    /**
+     * @since 27.1
+     */
+    EIGHT_CHANNEL,
   }
 
   export enum AudioDisplayFormatType {
