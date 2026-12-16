@@ -2,6 +2,17 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.31 (2026-12-16)
+
+### Features
+
+* feat: Add ComponentParam.getInterpolationAtKeyframe (#127) ([6c9ab03](https://github.com/adobe/premierepro-types/commit/6c9ab037d03aed961c5b39c8fbb5d137c653c647))
+* feat: Add WorkspaceEvent types (#126) ([19e7b09](https://github.com/adobe/premierepro-types/commit/19e7b09bbdfe135b3ee59c7272f531e67e48ecfd))
+
+### Bug Fixes
+
+* fix: Update incorrect optional Project API params (#128) ([dcfebc0](https://github.com/adobe/premierepro-types/commit/dcfebc04323d3d7f592e3c8089dfa281fd0af964))
+
 ## 27.1.0-beta.28 (2026-12-16)
 
 ### Bug Fixes
