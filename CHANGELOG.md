@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.24 (2026-12-16)
+
+### Features
+
+* feat: Add ClipProjectItem.createDetachProxyAction (#119) ([a1b5a13](https://github.com/adobe/premierepro-types/commit/a1b5a13254067b50b1d1608db14545d048c53e02))
+
 ## 27.1.0-beta.23 (2026-11-11)
 
 ### Features
