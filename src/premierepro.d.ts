@@ -1485,6 +1485,24 @@ export declare type EncoderManagerStatic = {
   readonly EVENT_RENDER_QUEUE: string;
 
   /**
+   * Export area type: export the entire sequence
+   * @readonly
+   */
+  readonly EXPORT_AREA_FULL: number;
+
+  /**
+   * Export area type: export using sequence in/out points
+   * @readonly
+   */
+  readonly EXPORT_AREA_IN_TO_OUT: number;
+
+  /**
+   * Export area type: export using work area range
+   * @readonly
+   */
+  readonly EXPORT_AREA_WORK_AREA: number;
+
+  /**
    * Export type used to immediately exporting an object
    * @readonly
    */
@@ -1550,7 +1568,7 @@ export declare type EncoderManager = {
    * Export a sequence. If no output file and preset is specified, the sequence will be exported with the applied export settings or standard export rules will be applied.
    *
    * @param sequence
-   * @param exportType Constants.ExportType.IMMEDIATELY, Constants.ExportType.QUEUE_TO_AME etc..
+   * @param exportType Constants.ExportType.IMMEDIATELY, Constants.ExportType.QUEUE_TO_AME, etc..
    * @param outputFile
    * @param presetFile
    * @param exportFull
@@ -1561,6 +1579,19 @@ export declare type EncoderManager = {
     outputFile?: string,
     presetFile?: string,
     exportFull?: boolean
+  ): Promise<boolean>;
+
+  /**
+   * Export a sequence with explicit export area control. Options: { outputFile?, presetFile?, exportArea? }.
+   *
+   * @param sequence
+   * @param exportType Constants.ExportType.IMMEDIATELY, Constants.ExportType.QUEUE_TO_AME, etc..
+   * @param options
+   */
+  exportSequenceWithArea(
+    sequence: Sequence,
+    exportType: Constants.ExportType,
+    options?: { outputFile?: string; presetFile?: string; exportArea?: number }
   ): Promise<boolean>;
 
   /**
