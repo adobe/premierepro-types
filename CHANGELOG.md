@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.39 (2026-12-16)
+
+### Documentation
+
+* docs: Update description for createCloneTrackItemAction (#135) ([03c59e0](https://github.com/adobe/premierepro-types/commit/03c59e0846f456697c0ea804670ad54bb0cbca6b))
+
 ## 27.1.0-beta.35 (2026-12-16)
 
 ### Features
