@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.46 (2026-12-16)
+
+### Features
+
+* feat!: Add CaptionDataClipTrackItem (#139) ([c50deed](https://github.com/adobe/premierepro-types/commit/c50deed1fe6e677a497ff17807bfd5d5c8856287))
+
 ## 27.1.0-beta.43 (2026-12-16)
 
 ### Features
