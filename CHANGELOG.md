@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.35 (2026-12-16)
+
+### Features
+
+* feat: Add WorkspacesManager (#133) ([354bbee](https://github.com/adobe/premierepro-types/commit/354bbee5276d39701991f0d1f8d06a2d35b03d6b))
+
 ## 27.1.0-beta.32 (2026-12-16)
 
 ### Features
