@@ -4319,6 +4319,15 @@ export declare type TrackItemSelectionStatic = {
    * @param undefined
    */
   createEmptySelection(callback0: (selection: TrackItemSelection) => void): boolean;
+
+  /**
+   * Create TrackItemSelection from an array of track items
+   *
+   * @param trackItems track items to be added to the selection
+   */
+  createWithTrackItems(
+    trackItems: Array<VideoClipTrackItem | AudioClipTrackItem>
+  ): TrackItemSelection;
 };
 
 export declare type TrackItemSelection = {
