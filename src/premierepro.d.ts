@@ -536,7 +536,7 @@ export declare type AudioClipTrackItem = {
   /**
    * Returns true if the trackitem is reversed
    */
-  isSpeedReversed(): Promise<number>;
+  isSpeedReversed(): Promise<boolean>;
 
   /**
    * Returns AudioComponentChain
@@ -4530,7 +4530,7 @@ export declare type VideoClipTrackItem = {
   /**
    * Returns true if the trackitem is reversed
    */
-  isSpeedReversed(): Promise<number>;
+  isSpeedReversed(): Promise<boolean>;
 
   /**
    * Returns VideoComponentChain
