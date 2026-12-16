@@ -84,6 +84,7 @@ export declare type premierepro = {
   VideoTransition: VideoTransitionStatic;
   WorkAreaUtils: WorkAreaUtilsStatic;
   WorkspaceEvent: WorkspaceEventStatic;
+  WorkspacesManager: WorkspacesManagerStatic;
   EventManager: EventManagerStatic;
   Transcript: TranscriptStatic;
   Constants: typeof Constants;
@@ -4809,6 +4810,27 @@ export declare type WorkspaceEvent = {
    * @readonly
    */
   readonly workspaceName: string;
+};
+
+export declare type WorkspacesManagerStatic = {
+  /**
+   * Get the application's WorkspacesManager.
+   */
+  getManager(): WorkspacesManager;
+};
+
+export declare type WorkspacesManager = {
+  /**
+   * Retrieve the IDs of all available workspaces.
+   */
+  getWorkspaceIDs(): Promise<string[]>;
+
+  /**
+   * Load and set workspace by ID
+   *
+   * @param workspaceID ID of a workspace returned by getWorkspaceIDs().
+   */
+  loadWorkspace(workspaceID: string): Promise<boolean>;
 };
 
 export declare type EventManagerStatic = {
