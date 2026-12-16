@@ -836,6 +836,11 @@ export declare type ClipProjectItem = {
   changeMediaFilePath(newPath: string, overrideCompatibilityCheck?: boolean): Promise<boolean>;
 
   /**
+   * Returns a deferred Action that detaches the proxy (online or offline) from the project item when committed inside a transaction. Returns a no-op Action if no proxy is attached.
+   */
+  createDetachProxyAction(): Action;
+
+  /**
    * Set the footage interpretation object for project item
    *
    * @param footageInterpretation
