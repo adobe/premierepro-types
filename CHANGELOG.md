@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.25 (2026-12-16)
+
+### Features
+
+* feat: Add SnapEvent.PLAYHEAD_MARKER (#121) ([4c08bca](https://github.com/adobe/premierepro-types/commit/4c08bca268e7a609302b5dc39814d4e9e051b444))
+
 ## 27.1.0-beta.24 (2026-12-16)
 
 ### Features
