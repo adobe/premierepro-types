@@ -3993,6 +3993,12 @@ export declare type SequenceUtils = {};
 
 export declare type SnapEventStatic = {
   /**
+   * Event occurs when the playhead snaps into sequence and clip markers.
+   * @readonly
+   */
+  readonly EVENT_SNAP_PLAYHEAD_TO_MARKER: string;
+
+  /**
    * Event occurs when the playhead snaps into track-item edges.
    * @readonly
    */
@@ -5090,6 +5096,9 @@ export namespace Constants {
     CREATESUBCLIP,
   }
 
+  /**
+   * @since 25.6
+   */
   export enum SnapEvent {
     KEYFRAME,
     RAZOR_PLAYHEAD,
@@ -5097,6 +5106,10 @@ export namespace Constants {
     TRACKITEM,
     GUIDES,
     PLAYHEAD_TRACKITEM,
+    /**
+     * @since 27.1
+     */
+    PLAYHEAD_MARKER,
   }
 
   export enum TrackItemType {
