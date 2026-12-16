@@ -2,6 +2,13 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.32 (2026-12-16)
+
+### Features
+
+* feat: Add TrackItemSelection.createWithTrackItems (#131) ([11c6711](https://github.com/adobe/premierepro-types/commit/11c67116618963fe4b2d5cfb89003b97e767de31))
+* feat: Add getter/setter for Track locking (#130) ([e753b75](https://github.com/adobe/premierepro-types/commit/e753b754307dad67b210f977480445f5c3b06acc))
+
 ## 27.1.0-beta.31 (2026-12-16)
 
 ### Features
