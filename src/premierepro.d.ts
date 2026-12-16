@@ -2706,6 +2706,11 @@ export declare type ProjectStatic = {
   getActiveProject(): Promise<Project>;
 
   /**
+   * Returns an array of all open projects.
+   */
+  getOpenProjects(): Project[];
+
+  /**
    * Get project referenced by given UID
    *
    * @param projectGuid
