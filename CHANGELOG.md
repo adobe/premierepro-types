@@ -2,6 +2,13 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.28 (2026-12-16)
+
+### Bug Fixes
+
+* fix: Adjust param name for createSetNameAction (#124) ([901eb3d](https://github.com/adobe/premierepro-types/commit/901eb3d7a5ae4993d505c2b9b05034ce28335edb))
+* fix!: isSpeedReversed() resolves to boolean (#123) ([b1a8ef1](https://github.com/adobe/premierepro-types/commit/b1a8ef13b3ecb564d6e87971913f9e6cc5a28d3a))
+
 ## 27.1.0-beta.25 (2026-12-16)
 
 ### Features
