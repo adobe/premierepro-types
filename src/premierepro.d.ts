@@ -3619,12 +3619,12 @@ export declare type SequenceEditor = {
   /**
    * Duplicate trackItem using an insert or overwrite edit method to a destination track. Target track and start time of trackItem is determined using an offset value from the original trackItem position.
    *
-   * @param trackItem
-   * @param timeOffset
-   * @param videoTrackVerticalOffset
-   * @param audioTrackVerticalOffset
-   * @param alignToVideo
-   * @param isInsert
+   * @param trackItem trackItem reference for trackItem added into sequence
+   * @param timeOffset Time offset compared to original trackItem location which could be a negative value for leftward insertion.
+   * @param videoTrackVerticalOffset videoTrackVerticalOffset Vertical offset for track index compared to original trackItem video trackIndex. Could be a negative value
+   * @param audioTrackVerticalOffset Vertical offset for track index compared to original trackItem audio trackIndex. Could be a negative value
+   * @param alignToVideo For overwrite edits (isInsert=false), aligns the cloned track item to video frames if true, or audio samples if false. Ignored for insert edits (isInsert=true), which always use video-frame alignment, even in sequences without video
+   * @param isInsert Determine this clone should insert into or overwrite exisiting trackItem at designated location
    */
   createCloneTrackItemAction(
     trackItem: VideoClipTrackItem | AudioClipTrackItem,
