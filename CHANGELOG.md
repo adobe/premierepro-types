@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.47 (2026-12-16)
+
+### Features
+
+* feat: Add Project.getOpenProjects (#141) ([6fceed0](https://github.com/adobe/premierepro-types/commit/6fceed0fd1ce7fc774957cb370211bb511cf80a9))
+
 ## 27.1.0-beta.46 (2026-12-16)
 
 ### Features
