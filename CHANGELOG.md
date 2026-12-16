@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.43 (2026-12-16)
+
+### Features
+
+* feat: Add footage property APIs to ClipProjectItem (#137) ([e1b0d4f](https://github.com/adobe/premierepro-types/commit/e1b0d4fff5d8083fd5e773e6eb715d10375fbf82))
+
 ## 27.1.0-beta.39 (2026-12-16)
 
 ### Documentation
