@@ -22,6 +22,7 @@ export declare type premierepro = {
   AudioFilterFactory: AudioFilterFactoryStatic;
   AudioTrack: AudioTrackStatic;
   C2PAService: C2PAServiceStatic;
+  CaptionDataClipTrackItem: CaptionDataClipTrackItemStatic;
   CaptionTrack: CaptionTrackStatic;
   ClipProjectItem: ClipProjectItemStatic;
   CloseProjectOptions: CloseProjectOptionsStatic;
@@ -738,6 +739,35 @@ export declare type C2PAServiceStatic = {
 
 export declare type C2PAService = {};
 
+export declare type CaptionDataClipTrackItemStatic = {};
+
+export declare type CaptionDataClipTrackItem = {
+  /**
+   * Returns timecode representing the duration of this track item relative to the sequence start.
+   */
+  getDuration(): Promise<TickTime>;
+
+  /**
+   * Returns a TickTime object representing the ending sequence time of this track item relative to the sequence start time.
+   */
+  getEndTime(): Promise<TickTime>;
+
+  /**
+   * Returns a TickTime object representing the track item in point relative to the start time of the project item referenced by this track item.
+   */
+  getInPoint(): Promise<TickTime>;
+
+  /**
+   * Returns a TickTime object representing the track item out point relative to the start time of the project item referenced by this track item.
+   */
+  getOutPoint(): Promise<TickTime>;
+
+  /**
+   * Returns a TickTime object representing the starting sequence time of this track item relative to the sequence start time.
+   */
+  getStartTime(): Promise<TickTime>;
+};
+
 export declare type CaptionTrackStatic = {
   /**
    * Event Object for Track changed
@@ -796,12 +826,15 @@ export declare type CaptionTrack = {
   setMute(mute: boolean): Promise<boolean>;
 
   /**
-   * Returns the track items of the specified media type from the given track
+   * Returns caption items in track order. Empty gaps and other non-caption items are represented by null.
    *
-   * @param trackItemType
+   * @param trackItemType Use Constants.TrackItemType.CLIP.
    * @param includeEmptyTrackItems
    */
-  getTrackItems(trackItemType: number, includeEmptyTrackItems: boolean): [];
+  getTrackItems(
+    trackItemType: Constants.TrackItemType,
+    includeEmptyTrackItems: boolean
+  ): Array<CaptionDataClipTrackItem | null>;
 
   /**
    * The ID of the track within the TrackGroup
