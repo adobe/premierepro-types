@@ -1304,6 +1304,13 @@ export declare type ComponentParam = {
   findPreviousKeyframe(inTime: TickTime): Keyframe;
 
   /**
+   * Returns the temporal interpolation mode of the keyframe at the given time.
+   *
+   * @param tickTime
+   */
+  getInterpolationAtKeyframe(tickTime: TickTime): Constants.InterpolationMode;
+
+  /**
    * Get a list of tickTime for the keyframes of this component param
    */
   getKeyframeListAsTickTimes(): TickTime[];
