@@ -2685,7 +2685,7 @@ export declare type Project = {
    */
   createSequenceFromMedia(
     name: string,
-    clipProjectItems?: ClipProjectItem[],
+    clipProjectItems: ClipProjectItem[],
     targetBin?: ProjectItem
   ): Promise<Sequence>;
 
@@ -2767,11 +2767,12 @@ export declare type Project = {
   ): Promise<boolean>;
 
   /**
+   * Imports all sequences matching the given sequenceIds list within the target project and adds them to this project's insertion bin. NOTE: This function does not wait for the import to finish before resolving, including validating whether or not the given sequence IDs are present in the target project.
    *
    * @param projectPath
    * @param sequenceIds
    */
-  importSequences(projectPath: string, sequenceIds?: Guid[]): Promise<boolean>;
+  importSequences(projectPath: string, sequenceIds: Guid[]): Promise<boolean>;
 
   /**
    * Open a sequence and return true if successful.
