@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.57 (2026-12-17)
+
+### Features
+
+* feat!: setValue validation; more PreferenceKey options (#150) ([26607a7](https://github.com/adobe/premierepro-types/commit/26607a788e20ee852ae45fc301d55195791c2ddd))
+
 ## 27.1.0-beta.53 (2026-12-17)
 
 ### Features
