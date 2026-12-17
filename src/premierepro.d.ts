@@ -25,6 +25,8 @@ export declare type premierepro = {
   CaptionDataClipTrackItem: CaptionDataClipTrackItemStatic;
   CaptionTrack: CaptionTrackStatic;
   ClipProjectItem: ClipProjectItemStatic;
+  ClipSpeed: ClipSpeedStatic;
+  ClipSpeedOptions: ClipSpeedOptionsStatic;
   CloseProjectOptions: CloseProjectOptionsStatic;
   Color: ColorStatic;
   Component: Component;
@@ -1135,6 +1137,122 @@ export declare type ClipProjectItem = {
    * @readonly
    */
   readonly type: Constants.ProjectItemType.CLIP | Constants.ProjectItemType.COMPOUND;
+};
+
+export declare type ClipSpeedStatic = {
+  /**
+   * Create an action to change speed, duration, direction, or audio processing settings for selected clips. Speed and duration are independent settings; to preserve a clip's used source range when changing speed, also set its duration to its current duration multiplied by its current speed divided by the new speed.
+   *
+   * @param trackItemSelection
+   * @param options
+   */
+  createSetClipSpeedAction(
+    trackItemSelection: TrackItemSelection,
+    options: ClipSpeedOptions
+  ): Action;
+
+  /**
+   * Audio time-scaler mode: Legacy.
+   * @readonly
+   */
+  readonly AUDIO_TIMESCALER_MODE_LEGACY: number;
+
+  /**
+   * Audio time-scaler mode: Omega (rendered, medium quality).
+   * @readonly
+   */
+  readonly AUDIO_TIMESCALER_MODE_OMEGA: number;
+
+  /**
+   * Audio time-scaler mode: Radius (rendered, high quality).
+   * @readonly
+   */
+  readonly AUDIO_TIMESCALER_MODE_RADIUS: number;
+};
+
+export declare type ClipSpeed = {};
+
+export declare type ClipSpeedOptionsStatic = {
+  /**
+   * Create a new ClipSpeedOptions object.
+   * @constructor
+   */
+  new (): ClipSpeedOptions;
+  (): ClipSpeedOptions;
+};
+
+export declare type ClipSpeedOptions = {
+  /**
+   * Get the requested audio time-scaler mode.
+   */
+  getAudioTimeScalerMode(): Constants.AudioTimeScalerMode | undefined;
+
+  /**
+   * Get the requested timeline duration.
+   */
+  getDuration(): TickTime | null;
+
+  /**
+   * Get the requested audio pitch preservation.
+   */
+  getMaintainAudioPitch(): boolean | undefined;
+
+  /**
+   * Get the requested playback direction.
+   */
+  getReverseSpeed(): boolean | undefined;
+
+  /**
+   * Get the requested ripple editing behavior.
+   */
+  getRippleEdit(): boolean | undefined;
+
+  /**
+   * Get the requested playback speed.
+   */
+  getSpeed(): number | undefined;
+
+  /**
+   * Set the audio time-scaler mode.
+   *
+   * @param audioTimeScalerMode
+   */
+  setAudioTimeScalerMode(audioTimeScalerMode: Constants.AudioTimeScalerMode): ClipSpeedOptions;
+
+  /**
+   * Set the timeline duration.
+   *
+   * @param duration
+   */
+  setDuration(duration: TickTime): ClipSpeedOptions;
+
+  /**
+   * Set audio pitch preservation.
+   *
+   * @param maintainAudioPitch
+   */
+  setMaintainAudioPitch(maintainAudioPitch: boolean): ClipSpeedOptions;
+
+  /**
+   * Set reverse playback.
+   *
+   * @param reverseSpeed
+   */
+  setReverseSpeed(reverseSpeed: boolean): ClipSpeedOptions;
+
+  /**
+   * Set ripple editing.
+   *
+   * @param rippleEdit
+   */
+  setRippleEdit(rippleEdit: boolean): ClipSpeedOptions;
+
+  /**
+   * Set the playback speed.
+   *
+   * @param speed
+   */
+  setSpeed(speed: number): ClipSpeedOptions;
 };
 
 export declare type CloseProjectOptionsStatic = {
@@ -5093,6 +5211,24 @@ export namespace Constants {
   export enum AudioDisplayFormatType {
     SAMPLE_RATE,
     MILLISECONDS,
+  }
+
+  /**
+   * @since 27.1
+   */
+  export enum AudioTimeScalerMode {
+    /**
+     * Audio time-scaler mode: Omega (rendered, medium quality).
+     */
+    OMEGA,
+    /**
+     * Audio time-scaler mode: Radius (rendered, high quality).
+     */
+    RADIUS,
+    /**
+     * Audio time-scaler mode: Legacy.
+     */
+    LEGACY,
   }
 
   export enum AudioTrackEvent {
