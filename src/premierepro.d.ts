@@ -2536,6 +2536,13 @@ export declare type OpenProjectOptions = {
   setShowLocateFileDialog(showLocateFileDialog: boolean): OpenProjectOptions;
 
   /**
+   * Set whether to show the Resolve Fonts dialog on project open. Defaults to false.
+   *
+   * @param showResolveFontsDialog
+   */
+  setShowResolveFontsDialog(showResolveFontsDialog: boolean): OpenProjectOptions;
+
+  /**
    * Set whether to show the warning file dialog on project open/close
    *
    * @param showConvertProjectDialog
@@ -2559,6 +2566,12 @@ export declare type OpenProjectOptions = {
    * @readonly
    */
   readonly showLocateFileDialog: boolean;
+
+  /**
+   * Get whether the Resolve Fonts dialog is shown on project open. Defaults to true
+   * @readonly
+   */
+  readonly showResolveFontsDialog: boolean;
 
   /**
    * Get whether the warning file dialog is shown on project open/close
