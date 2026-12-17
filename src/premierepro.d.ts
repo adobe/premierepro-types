@@ -32,6 +32,7 @@ export declare type premierepro = {
   Component: Component;
   ComponentParam: ComponentParam;
   CompoundAction: CompoundAction;
+  EffectPresets: EffectPresetsStatic;
   EncoderManager: EncoderManagerStatic;
   Exporter: ExporterStatic;
   FolderItem: FolderItemStatic;
@@ -1547,6 +1548,46 @@ export declare type CompoundAction = {
    */
   readonly empty: boolean;
 };
+
+export declare type EffectPresetsStatic = {
+  /**
+   * Creates an effect preset (.prfpset) file from effects applied to a clip. The preset contains the given effects, in the order they appear in the clip's effect chain, with their current parameter values. The file is not added to the Effects panel automatically; import it to use the preset. Resolves to true when the file is written. Rejects with a message describing the problem if an input is invalid or the file cannot be created.
+   *
+   * @param trackItem The clip that has the effects. Caption track items have no effects to export.
+   * @param components The effects to include, taken from the effect chain of trackItem. List them in the same order as they appear in the chain, each effect at most once. At least one effect is required. Offline effects are not supported.
+   * @param options Preset settings. name is the preset name shown in the Effects panel after the file is imported, not the file name; it is required and cannot be empty. description is optional text stored with each effect and defaults to an empty string. timingMode controls how the preset's keyframes are timed when it is applied; use a Constants.EffectPresetTimingMode value. outputPath is the full path of the new file and must end in .prfpset. Its folder must already exist, because folders are not created. An existing file is never overwritten.
+   */
+  createFile(
+    trackItem: VideoClipTrackItem | AudioClipTrackItem,
+    components: Component[] | VideoFilterComponent[] | AudioFilterComponent[],
+    options: {
+      name: string;
+      description?: string;
+      timingMode: Constants.EffectPresetTimingMode;
+      outputPath: string;
+    }
+  ): Promise<boolean>;
+
+  /**
+   * Anchor preset keyframes to the destination clip's in point.
+   * @readonly
+   */
+  readonly TIMING_MODE_ANCHOR_TO_IN_POINT: number;
+
+  /**
+   * Anchor preset keyframes to the destination clip's out point.
+   * @readonly
+   */
+  readonly TIMING_MODE_ANCHOR_TO_OUT_POINT: number;
+
+  /**
+   * Scale preset keyframes to the destination clip's duration.
+   * @readonly
+   */
+  readonly TIMING_MODE_SCALE: number;
+};
+
+export declare type EffectPresets = {};
 
 export declare type EncoderManagerStatic = {
   /**
@@ -5260,6 +5301,26 @@ export namespace Constants {
     ANY,
     SEQUENCE,
     MEDIA,
+  }
+
+  /**
+   * How the keyframes of an effect preset are timed when the preset is applied to a clip. Pass one of these values as the timingMode option of EffectPresets.createFile.
+   *
+   * @since 27.1
+   */
+  export enum EffectPresetTimingMode {
+    /**
+     * Scale preset keyframes to the destination clip's duration.
+     */
+    SCALE,
+    /**
+     * Anchor preset keyframes to the destination clip's in point.
+     */
+    ANCHOR_TO_IN_POINT,
+    /**
+     * Anchor preset keyframes to the destination clip's out point.
+     */
+    ANCHOR_TO_OUT_POINT,
   }
 
   export enum EncoderEvent {
