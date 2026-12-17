@@ -653,6 +653,13 @@ export declare type AudioTrack = {
   createSetNameAction(name: string): Action;
 
   /**
+   * Returns an action that targets/untargets the track
+   *
+   * @param targeted
+   */
+  createSetTargetedAction(targeted: boolean): Action;
+
+  /**
    * Index representing the track index of this track within the track group.
    */
   getIndex(): Promise<number>;
@@ -666,6 +673,11 @@ export declare type AudioTrack = {
    * Get mute state of the track
    */
   isMuted(): Promise<boolean>;
+
+  /**
+   * Returns whether the track is targeted
+   */
+  isTargeted(): boolean;
 
   /**
    * sets the mute state of the track to muted/unmuted
@@ -798,6 +810,13 @@ export declare type CaptionTrack = {
   createSetNameAction(name: string): Action;
 
   /**
+   * Returns an action that targets/untargets the track
+   *
+   * @param targeted
+   */
+  createSetTargetedAction(targeted: boolean): Action;
+
+  /**
    * Index representing the track index of this track within the track group.
    */
   getIndex(): Promise<number>;
@@ -811,6 +830,11 @@ export declare type CaptionTrack = {
    * Get mute state of the track
    */
   isMuted(): Promise<boolean>;
+
+  /**
+   * Returns whether the track is targeted
+   */
+  isTargeted(): boolean;
 
   /**
    * sets the mute state of the track to muted/unmuted
@@ -4984,6 +5008,13 @@ export declare type VideoTrack = {
   createSetNameAction(name: string): Action;
 
   /**
+   * Returns an action that targets/untargets the track
+   *
+   * @param targeted
+   */
+  createSetTargetedAction(targeted: boolean): Action;
+
+  /**
    * Index representing the track index of this track within the track group.
    */
   getIndex(): Promise<number>;
@@ -4997,6 +5028,11 @@ export declare type VideoTrack = {
    * Get mute state of the track
    */
   isMuted(): Promise<boolean>;
+
+  /**
+   * Returns whether the track is targeted
+   */
+  isTargeted(): boolean;
 
   /**
    * sets the mute state of the track to muted/unmuted
