@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.53 (2026-12-17)
+
+### Features
+
+* feat!: Adjust showResolveFontsDialog default to false (#148) ([3ffa36e](https://github.com/adobe/premierepro-types/commit/3ffa36efcf05b54f40e304ba4fa3340ef6e017ac))
+
 ## 27.1.0-beta.51 (2026-12-17)
 
 ### Features
