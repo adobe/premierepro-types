@@ -2,6 +2,12 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.51 (2026-12-17)
+
+### Features
+
+* feat!: Remove in/out point functions for CaptionDataClipTrackItem (#146) ([778ba87](https://github.com/adobe/premierepro-types/commit/778ba8791eb274f442513535f20a2c82aeb20c98))
+
 ## 27.1.0-beta.50 (2026-12-17)
 
 ### Features
