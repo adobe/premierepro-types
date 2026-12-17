@@ -1690,7 +1690,7 @@ export declare type EncoderManager = {
   ): Promise<boolean>;
 
   /**
-   * Export a sequence with explicit export area control. Options: { outputFile?, presetFile?, exportArea? }.
+   * Export a sequence with explicit export area control. Use Constants.ExportArea to specify the export range. Options: { outputFile?, presetFile?, exportArea? }.
    *
    * @param sequence
    * @param exportType Constants.ExportType.IMMEDIATELY, Constants.ExportType.QUEUE_TO_AME, etc..
@@ -1699,7 +1699,7 @@ export declare type EncoderManager = {
   exportSequenceWithArea(
     sequence: Sequence,
     exportType: Constants.ExportType,
-    options?: { outputFile?: string; presetFile?: string; exportArea?: number }
+    options?: { outputFile?: string; presetFile?: string; exportArea?: Constants.ExportArea }
   ): Promise<boolean>;
 
   /**
@@ -5268,6 +5268,24 @@ export namespace Constants {
     RENDER_CANCEL,
     RENDER_QUEUE,
     RENDER_PROGRESS,
+  }
+
+  /**
+   * @since 27.1
+   */
+  export enum ExportArea {
+    /**
+     * Export area type: export using sequence in/out points.
+     */
+    IN_TO_OUT,
+    /**
+     * Export area type: export the entire sequence.
+     */
+    FULL,
+    /**
+     * Export area type: export using work area range.
+     */
+    WORK_AREA,
   }
 
   export enum ExportType {
