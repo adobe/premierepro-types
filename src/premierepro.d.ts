@@ -753,16 +753,6 @@ export declare type CaptionDataClipTrackItem = {
   getEndTime(): Promise<TickTime>;
 
   /**
-   * Returns a TickTime object representing the track item in point relative to the start time of the project item referenced by this track item.
-   */
-  getInPoint(): Promise<TickTime>;
-
-  /**
-   * Returns a TickTime object representing the track item out point relative to the start time of the project item referenced by this track item.
-   */
-  getOutPoint(): Promise<TickTime>;
-
-  /**
    * Returns a TickTime object representing the starting sequence time of this track item relative to the sequence start time.
    */
   getStartTime(): Promise<TickTime>;
