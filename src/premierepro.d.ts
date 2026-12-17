@@ -2558,7 +2558,7 @@ export declare type OpenProjectOptions = {
   readonly showLocateFileDialog: boolean;
 
   /**
-   * Get whether the Resolve Fonts dialog is shown on project open. Defaults to true
+   * Get whether the Resolve Fonts dialog is shown on project open.
    * @readonly
    */
   readonly showResolveFontsDialog: boolean;
