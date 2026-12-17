@@ -332,10 +332,10 @@ export declare type AppPreferenceStatic = {
   getValue(preferenceKey: Constants.PreferenceKey): string;
 
   /**
-   * Set backend preference using one of the available property keys
+   * Set backend preference using one of the available property keys. Throws if the value doesn't match the preference's value type
    *
    * @param key App preference key to set
-   * @param value Value to set for the preference key
+   * @param value Value to set for the preference key, of the value type listed for the key in Constants.PreferenceKey
    * @param persistenceFlag Indicates whether the preference should be persisted or not
    */
   setValue(
@@ -5211,10 +5211,376 @@ export namespace Constants {
     DVCProHD,
   }
 
+  /**
+   * Preference keys accepted by AppPreference.getValue and AppPreference.setValue.
+   */
   export enum PreferenceKey {
+    /**
+     * Whether audio peak files are generated automatically. Value type: `boolean`.
+     */
     AUTO_PEAK_GENERATION,
+    /**
+     * Whether audio peak files are generated on multiple threads. Value type: `boolean`.
+     *
+     * @since 27.1
+     */
+    MULTITHREADED_PEAKFILE_GENERATION,
+    /**
+     * Whether opening a project also imports its workspace. Value type: `boolean`.
+     */
     IMPORT_WORKSPACE,
+    /**
+     * Whether the quick start screen is shown at launch. Value type: `boolean`.
+     */
     SHOW_QUICKSTART_DIALOG,
+    /**
+     * Whether a dialog reports errors found while loading a project. Value type: `boolean`.
+     *
+     * @since 27.1
+     */
+    SHOW_LOAD_ERROR_DIALOG,
+    /**
+     * Whether clip markers are written to XMP metadata. Value type: `boolean`.
+     *
+     * @since 27.1
+     */
+    WRITE_CLIP_MARKERS_TO_XMP,
+    /**
+     * Whether duplicate media is allowed during project import. Honored when importing project files with Project.importFiles. Project.importSequences honors it only for media inside bins of the source project. Value type: `boolean`.
+     *
+     * @since 27.1
+     */
+    ALLOW_DUPLICATE_MEDIA_DURING_PROJECT_IMPORT,
+    /**
+     * Name of label color 0, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_0,
+    /**
+     * Name of label color 1, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_1,
+    /**
+     * Name of label color 2, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_2,
+    /**
+     * Name of label color 3, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_3,
+    /**
+     * Name of label color 4, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_4,
+    /**
+     * Name of label color 5, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_5,
+    /**
+     * Name of label color 6, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_6,
+    /**
+     * Name of label color 7, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_7,
+    /**
+     * Name of label color 8, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_8,
+    /**
+     * Name of label color 9, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_9,
+    /**
+     * Name of label color 10, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_10,
+    /**
+     * Name of label color 11, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_11,
+    /**
+     * Name of label color 12, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_12,
+    /**
+     * Name of label color 13, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_13,
+    /**
+     * Name of label color 14, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_14,
+    /**
+     * Name of label color 15, as shown in Preferences > Labels. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    LABEL_NAME_15,
+    /**
+     * Color of label 0, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_0,
+    /**
+     * Color of label 1, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_1,
+    /**
+     * Color of label 2, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_2,
+    /**
+     * Color of label 3, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_3,
+    /**
+     * Color of label 4, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_4,
+    /**
+     * Color of label 5, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_5,
+    /**
+     * Color of label 6, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_6,
+    /**
+     * Color of label 7, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_7,
+    /**
+     * Color of label 8, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_8,
+    /**
+     * Color of label 9, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_9,
+    /**
+     * Color of label 10, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_10,
+    /**
+     * Color of label 11, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_11,
+    /**
+     * Color of label 12, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_12,
+    /**
+     * Color of label 13, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_13,
+    /**
+     * Color of label 14, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_14,
+    /**
+     * Color of label 15, encoded as 0xBBGGRR. Value type: `integer`, 0 to 16777215.
+     *
+     * @since 27.1
+     */
+    LABEL_COLOR_15,
+    /**
+     * Label color index assigned by default to new items of this kind. Value type: `integer`, 0 to 15.
+     *
+     * @since 27.1
+     */
+    LABEL_DEFAULT_BIN,
+    /**
+     * Label color index assigned by default to new items of this kind. Value type: `integer`, 0 to 15.
+     *
+     * @since 27.1
+     */
+    LABEL_DEFAULT_SEQUENCE,
+    /**
+     * Label color index assigned by default to new items of this kind. Value type: `integer`, 0 to 15.
+     *
+     * @since 27.1
+     */
+    LABEL_DEFAULT_VIDEO,
+    /**
+     * Label color index assigned by default to new items of this kind. Value type: `integer`, 0 to 15.
+     *
+     * @since 27.1
+     */
+    LABEL_DEFAULT_AUDIO,
+    /**
+     * Label color index assigned by default to new items of this kind. Value type: `integer`, 0 to 15.
+     *
+     * @since 27.1
+     */
+    LABEL_DEFAULT_AV,
+    /**
+     * Label color index assigned by default to new items of this kind. Value type: `integer`, 0 to 15.
+     *
+     * @since 27.1
+     */
+    LABEL_DEFAULT_STILL,
+    /**
+     * Label color index assigned by default to new items of this kind. Value type: `integer`, 0 to 15.
+     *
+     * @since 27.1
+     */
+    LABEL_DEFAULT_DYNAMIC_LINK,
+    /**
+     * Label color index assigned by default to new items of this kind. Value type: `integer`, 0 to 15.
+     *
+     * @since 27.1
+     */
+    LABEL_DEFAULT_CAPTIONS,
+    /**
+     * Match name of the default video transition. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    DEFAULT_VIDEO_TRANSITION,
+    /**
+     * Default video transition duration, in frames. Value type: `integer`, 2 to 4294967295.
+     *
+     * @since 27.1
+     */
+    DEFAULT_VIDEO_TRANSITION_DURATION_IN_FRAMES,
+    /**
+     * Default video transition duration, in seconds. Value type: `number`, at least 0.
+     *
+     * @since 27.1
+     */
+    DEFAULT_VIDEO_TRANSITION_DURATION_IN_SECONDS,
+    /**
+     * Unit used for the default duration: 0 for frames, 1 for seconds. Value type: `integer`, 0 to 1.
+     *
+     * @since 27.1
+     */
+    DEFAULT_VIDEO_TRANSITION_DURATION_UNIT,
+    /**
+     * Match name of the default audio transition. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    DEFAULT_AUDIO_TRANSITION,
+    /**
+     * Default audio transition duration, in frames. Value type: `integer`, 2 to 4294967295.
+     *
+     * @since 27.1
+     */
+    DEFAULT_AUDIO_TRANSITION_DURATION_IN_FRAMES,
+    /**
+     * Default audio transition duration, in seconds. Value type: `number`, at least 0.
+     *
+     * @since 27.1
+     */
+    DEFAULT_AUDIO_TRANSITION_DURATION_IN_SECONDS,
+    /**
+     * Unit used for the default duration: 0 for frames, 1 for seconds. Value type: `integer`, 0 to 1.
+     *
+     * @since 27.1
+     */
+    DEFAULT_AUDIO_TRANSITION_DURATION_UNIT,
+    /**
+     * Folder most recently used to export media. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    EXPORT_MEDIA_PATH,
+    /**
+     * Folder most recently used by Export Frame. Value type: `string`.
+     *
+     * @since 27.1
+     */
+    EXPORT_FRAME_PATH,
+    /**
+     * Default frame rate of imported image sequences, in ticks per frame. Value type: `integer`, 1 to 9007199254740991.
+     *
+     * @since 27.1
+     */
+    STILL_IMAGES_DEFAULT_FRAMERATE,
+    /**
+     * Whether imported image sequences use drop-frame timecode. Value type: `boolean`.
+     *
+     * @since 27.1
+     */
+    STILL_IMAGES_DEFAULT_IS_DROP_FRAME,
+    /**
+     * Whether timeline selection follows the playhead. Value type: `boolean`.
+     *
+     * @since 27.1
+     */
+    SELECTION_FOLLOWS_PLAYHEAD,
+    /**
+     * Whether frames saved with Export Frame are imported into the project. Value type: `boolean`.
+     *
+     * @since 27.1
+     */
+    IMPORT_EXPORTED_FRAMES_INTO_PROJECT,
+    /**
+     * Maximum number of undo levels. Applies to projects opened after the change. Value type: `integer`, 10 to 1000.
+     *
+     * @since 27.1
+     */
+    UNDO_MAX_LEVELS,
   }
 
   export enum ProjectEvent {
