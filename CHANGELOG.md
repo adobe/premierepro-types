@@ -2,6 +2,16 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.68 (2026-12-17)
+
+### Features
+
+* feat: Add getter/setter for Track targeting (#156) ([89ef3e3](https://github.com/adobe/premierepro-types/commit/89ef3e3db8cc17f0448df68076c779102b188b0f))
+* feat: Add ProjectActions utility class (#155) ([c688b98](https://github.com/adobe/premierepro-types/commit/c688b988366ea57349b03945943560af640c2996))
+* feat: Add EffectPresets class (#154) ([d13f283](https://github.com/adobe/premierepro-types/commit/d13f2830899b7b2e32874ebc9cc0ba06907f136b))
+* feat: Add Constants.ExportArea (#153) ([65725d9](https://github.com/adobe/premierepro-types/commit/65725d9915afa9eeff3c4170dbecd75d0d7a1a74))
+* feat: Add ClipSpeed, ClipSpeedOptions classes (#152) ([5690d42](https://github.com/adobe/premierepro-types/commit/5690d4263ed8042852dfad1edd393bcd5bb48102))
+
 ## 27.1.0-beta.57 (2026-12-17)
 
 ### Features
