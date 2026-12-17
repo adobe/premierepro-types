@@ -56,6 +56,7 @@ export declare type premierepro = {
   PointF: PointFStatic;
   PointKeyframe: PointKeyframe;
   Project: ProjectStatic;
+  ProjectActions: ProjectActionsStatic;
   ProjectClosedEvent: ProjectClosedEventStatic;
   ProjectColorSettings: ProjectColorSettings;
   ProjectConverter: ProjectConverterStatic;
@@ -3116,6 +3117,57 @@ export declare type Project = {
    */
   readonly path: string;
 };
+
+export declare type ProjectActionsStatic = {
+  /**
+   * Returns an action that adds an Adjustment Layer clip to the project's root bin. Options: { width?, height?, parNumerator?, parDenominator? }. width and height apply only when both are greater than 0; parNumerator and parDenominator apply only when both are greater than 0. An omitted frameRate or option uses the project's setting.
+   *
+   * @param project The project to add the Adjustment Layer clip to.
+   * @param frameRate Frame rate of the clip. Defaults to the project's setting.
+   * @param options Optional { width?, height?, parNumerator?, parDenominator? }. width/height and parNumerator/parDenominator each apply only when both are greater than 0.
+   */
+  createAdjustmentLayerProjectItemAction(
+    project: Project,
+    frameRate?: FrameRate,
+    options?: { width?: number; height?: number; parNumerator?: number; parDenominator?: number }
+  ): Action;
+
+  /**
+   * Returns an action that adds a Color Matte clip of the given color to the project's root bin. Options: { name?, width?, height?, parNumerator?, parDenominator? }. name defaults to Color Matte. width and height apply only when both are greater than 0; parNumerator and parDenominator apply only when both are greater than 0. An omitted frameRate or option uses the project's setting.
+   *
+   * @param project The project to add the Color Matte clip to.
+   * @param color Solid color of the matte. The alpha value is ignored, so the matte is always opaque.
+   * @param frameRate Frame rate of the clip. Defaults to the project's setting.
+   * @param options Optional { name?, width?, height?, parNumerator?, parDenominator? }. name defaults to Color Matte. width/height and parNumerator/parDenominator each apply only when both are greater than 0.
+   */
+  createColorMatteProjectItemAction(
+    project: Project,
+    color: Color,
+    frameRate?: FrameRate,
+    options?: {
+      name?: string;
+      width?: number;
+      height?: number;
+      parNumerator?: number;
+      parDenominator?: number;
+    }
+  ): Action;
+
+  /**
+   * Returns an action that adds a Transparent Video clip to the project's root bin. Options: { width?, height?, parNumerator?, parDenominator? }. width and height apply only when both are greater than 0; parNumerator and parDenominator apply only when both are greater than 0. An omitted frameRate or option uses the project's setting.
+   *
+   * @param project The project to add the Transparent Video clip to.
+   * @param frameRate Frame rate of the clip. Defaults to the project's setting.
+   * @param options Optional { width?, height?, parNumerator?, parDenominator? }. width/height and parNumerator/parDenominator each apply only when both are greater than 0.
+   */
+  createTransparentVideoProjectItemAction(
+    project: Project,
+    frameRate?: FrameRate,
+    options?: { width?: number; height?: number; parNumerator?: number; parDenominator?: number }
+  ): Action;
+};
+
+export declare type ProjectActions = {};
 
 export declare type ProjectClosedEventStatic = {
   /**
