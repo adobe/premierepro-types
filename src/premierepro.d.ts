@@ -5177,14 +5177,15 @@ export declare type EventManagerStatic = {
    * @param useCapture
    */
   addEventListener(
-    target: Project | Sequence | VideoTrack | AudioTrack | EncoderManager,
+    target: AudioTrack | CaptionTrack | EncoderManager | Project | Sequence | VideoTrack,
     eventName:
-      | string
-      | Constants.SnapEvent
-      | Constants.WorkspaceEvent
+      | Constants.AudioTrackEvent
+      | Constants.CaptionTrackEvent
+      | Constants.EncoderEvent
       | Constants.ProjectEvent
       | Constants.SequenceEvent
-      | Constants.OperationCompleteEvent,
+      | Constants.VideoTrackEvent
+      | string,
     eventHandler: (event?: object) => void,
     useCapture?: boolean
   ): void;
@@ -5198,14 +5199,15 @@ export declare type EventManagerStatic = {
    * @param useCapture
    */
   removeEventListener(
-    target: Project | Sequence | VideoTrack | AudioTrack | EncoderManager,
+    target: AudioTrack | CaptionTrack | EncoderManager | Project | Sequence | VideoTrack,
     eventName:
-      | string
-      | Constants.SnapEvent
-      | Constants.WorkspaceEvent
+      | Constants.AudioTrackEvent
+      | Constants.CaptionTrackEvent
+      | Constants.EncoderEvent
       | Constants.ProjectEvent
       | Constants.SequenceEvent
-      | Constants.OperationCompleteEvent,
+      | Constants.VideoTrackEvent
+      | string,
     eventHandler: (event?: object) => void,
     useCapture?: boolean
   ): void;
@@ -5219,12 +5221,16 @@ export declare type EventManagerStatic = {
    */
   addGlobalEventListener(
     eventName:
-      | string
-      | Constants.SnapEvent
-      | Constants.WorkspaceEvent
+      | Constants.AudioTrackEvent
+      | Constants.CaptionTrackEvent
+      | Constants.EncoderEvent
+      | Constants.OperationCompleteEvent
       | Constants.ProjectEvent
       | Constants.SequenceEvent
-      | Constants.OperationCompleteEvent,
+      | Constants.SnapEvent
+      | Constants.VideoTrackEvent
+      | Constants.WorkspaceEvent
+      | string,
     eventHandler: (event?: object) => void,
     useCapture?: boolean
   ): void;
@@ -5238,12 +5244,16 @@ export declare type EventManagerStatic = {
    */
   removeGlobalEventListener(
     eventName:
-      | string
-      | Constants.SnapEvent
-      | Constants.WorkspaceEvent
+      | Constants.AudioTrackEvent
+      | Constants.CaptionTrackEvent
+      | Constants.EncoderEvent
+      | Constants.OperationCompleteEvent
       | Constants.ProjectEvent
       | Constants.SequenceEvent
-      | Constants.OperationCompleteEvent,
+      | Constants.SnapEvent
+      | Constants.VideoTrackEvent
+      | Constants.WorkspaceEvent
+      | string,
     eventHandler: (event?: object) => void,
     useCapture?: boolean
   ): void;
