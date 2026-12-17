@@ -2,6 +2,13 @@
 
 Versioning of Beta and Stable releases is documented here. For more details on this project's versioning mechanics, see [VERSIONING.md](./VERSIONING.md).
 
+## 27.1.0-beta.50 (2026-12-17)
+
+### Features
+
+* feat: Add OpenProjectOptions resolve dialog handling (#144) ([eb08802](https://github.com/adobe/premierepro-types/commit/eb08802bb2f3bb506f1997043012af84864cd8b1))
+* feat: Add EncoderManager.exportSequenceWithArea (#143) ([9b28e9f](https://github.com/adobe/premierepro-types/commit/9b28e9feca1fbfb8509e745e800900712a5e11ff))
+
 ## 27.1.0-beta.47 (2026-12-16)
 
 ### Features
